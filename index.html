@@ -35,8 +35,7 @@
     transition:background-color .6s ease,color .6s ease;
   }
   header{text-align:center;padding:34px 16px 8px}
-  .brand{font-size:36px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:.42em}
-  .brandflag{height:.78em;width:auto;display:block;margin-top:-.04em}
+  .brand{font-size:36px;letter-spacing:.06em;font-weight:700;text-transform:uppercase;text-decoration:none;color:var(--ink)}
   nav{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;margin-top:20px}
   nav a{
     position:relative;
@@ -334,7 +333,7 @@
 
 <header>
   <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
-  <a class="brand" href="#home">Haley &amp; Cole<img class="brandflag" data-burgee alt="" aria-hidden="true"></a>
+  <a class="brand" href="#home">Haley &amp; Cole</a>
   <nav id="nav" aria-label="Main">
     <a href="#home" data-p="home">Home</a>
     <a href="#festivities" data-p="festivities">Festivities</a>
@@ -675,6 +674,12 @@ document.getElementById('registry-links').innerHTML = registry.length
   draw();
   new ResizeObserver(draw).observe(frame);
 })();
+
+/* Burgee markers at the top of each page */
+document.querySelectorAll('.page').forEach(p=>{
+  const m=document.createElement('img'); m.src=BURGEE; m.alt=''; m.className='marker'+(p.id==='home'?' big':'');
+  p.insertBefore(m,p.firstChild);
+});
 
 /* ============ MENU OVERLAY ============ */
 (function(){
