@@ -142,6 +142,7 @@
   .exsec svg{width:46px;height:46px;stroke:var(--ink);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
   .exsec h2{font-size:clamp(24px,5.6vw,36px);font-weight:700;color:#6a5b57;letter-spacing:.05em;margin-bottom:22px;padding-bottom:14px;position:relative;line-height:1.15}
   .exsec h2::after{content:"";position:absolute;left:50%;bottom:0;width:64px;border-top:2px solid #6a5b57;transform:translateX(-50%)}
+  .exsec .kick.nocaps{text-transform:none;letter-spacing:.06em;font-size:16px}
   .exsec .kick{font-size:13.5px;color:#7d6e6a;margin-top:-10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
   .exsec .blurb{font-size:16px;color:#7d6e6a;margin:6px 0 20px}
   .exsec .it{margin:0 0 14px;font-size:15.5px}
@@ -169,9 +170,9 @@
   .town h2::after{content:""!important;position:absolute;left:50%;bottom:0;width:64px;border-top:2px solid #6a5b57;transform:translateX(-50%)}
   .place{margin:0 0 22px}
   .place .nm{display:inline-flex;align-items:center;gap:8px;justify-content:center}
-  .place .nm a{color:#6a5b57;text-decoration:none;font-weight:700;font-size:clamp(22px,5.6vw,30px);text-transform:uppercase;letter-spacing:.05em;line-height:1.2}
+  .place .nm a{color:#6a5b57;text-decoration:none;font-weight:700;font-size:clamp(16px,4.4vw,21px);text-transform:uppercase;letter-spacing:.05em;line-height:1.25}
   .place .nm a:hover{text-decoration:underline}
-  .place small{display:block;font-size:15.5px;color:#7d6e6a;margin-top:2px}
+  .place small{display:block;font-size:14.5px;color:#7d6e6a;margin-top:2px}
   .place .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:2px}
   .noeats{text-align:center;font-size:16px;margin:30px 0}
 
@@ -191,7 +192,7 @@
   .event .l svg{width:42px;height:42px;stroke:var(--ink);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;margin-bottom:8px}
   .event .l h3{font-size:clamp(22px,3vw,26px);margin-bottom:6px}
   .event .l .t{font-size:15px}
-  .event .r{border-left:1px solid var(--ink);padding:26px 22px;text-align:center;font-size:15.5px}
+  .event .r{padding:26px 22px;text-align:center;font-size:15.5px}
   .event .r p{margin:0 0 12px}
   .event .r a.addr{color:var(--ink)}
   .btn{
@@ -207,6 +208,8 @@
   .item{text-align:center;max-width:720px;margin:0 auto 54px}
   .item svg{width:44px;height:44px;stroke:var(--ink);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
   .item .kind{font-size:14px;margin-bottom:2px}
+  .item h3 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
+  .item h3 a:hover{border-bottom-color:var(--ink)}
   .item h3{font-size:clamp(23px,3.6vw,32px);margin-bottom:12px}
   .item p{font-size:15.5px;margin-bottom:12px}
 
@@ -289,7 +292,7 @@
     nav{gap:6px 16px}
     nav a{font-size:12.5px}
     .event{grid-template-columns:1fr}
-    .event .r{border-left:0;border-top:1px solid var(--ink);padding-top:22px}
+    .event .r{padding-top:10px}
     .event .l{padding-bottom:10px}
   }
   @media (prefers-reduced-motion:reduce){.page{animation:none}html{scroll-behavior:auto}nav a.active::after{animation:none}}
@@ -376,7 +379,7 @@
 
   <!-- FAQS -->
   <section class="page" id="faqs">
-    <div class="faq"><h3>What is the dress code?</h3><p>We’d love for guests to wear black tie, but understand that may not work for everyone. A dark suit or similarly formal attire is appropriate. Docktails will be outdoors and the reception will be tented, so please dress for the weather. Late October in Connecticut can be chilly. Fall colors and festive touches are welcome!</p></div>
+    <div class="faq"><h3>What is the dress code?</h3><p>We’d love for guests to wear black tie, but understand that may not work for everyone. A dark suit or similarly formal attire is also appropriate. Docktails will be outdoors and the reception will be tented, so please dress for the weather. Late October in Connecticut can be chilly. Fall colors and festive touches are welcome!</p></div>
     <div class="faq"><h3>What time should I arrive?</h3><p>Please arrive at Noroton Presbyterian Church at 2:45pm. Our ceremony will begin promptly at 3pm.</p></div>
     <div class="faq"><h3>Are kids welcome?</h3><p>While we love your little ones, our wedding will be an adults-only reception. We can’t wait to celebrate, dance, and party with you on your night off!</p></div>
     <div class="faq"><h3>Can I bring a date?</h3><p>We will only be able to accommodate those listed on your invitation.</p></div>
@@ -509,20 +512,14 @@ events.forEach((d,di)=>{
        <div class="r">
          <p>${ev.venue}<br><a class="addr" href="${maps(ev.venue+', '+ev.addr)}" target="_blank" rel="noopener">${ev.addr}</a></p>
          ${ev.notes.map(n=>`<p>${n}</p>`).join('')}
-         <a class="btn" href="${maps(ev.venue+', '+ev.addr)}" target="_blank" rel="noopener">Map</a>
-         <button class="btn" data-i="${i}" type="button">Add to calendar</button>
        </div>`;
     evBox.appendChild(div);
   });
 });
-evBox.addEventListener('click',e=>{
-  const b = e.target.closest('button[data-i]'); if(b) addToCalendar(evList[+b.dataset.i]);
-});
 
 document.getElementById('hotels').innerHTML = hotels.map(h=>`
   <div class="item">${ICON.hotel}<div class="kind">Hotel</div>
-  <h3>${esc(h.name)}</h3><p>${h.addr}</p><p>${h.note}</p>
-  <a class="btn sm" href="${h.link||maps(h.name+', '+h.addr)}" target="_blank" rel="noopener">View</a></div>`).join('');
+  <h3><a href="${h.link||maps(h.name+', '+h.addr)}" target="_blank" rel="noopener">${esc(h.name)}</a></h3><p>${h.addr}</p><p>${h.note}</p></div>`).join('');
 
 const spots = list => list.map(([n,a])=>
   `<div class="spot"><a href="${maps(n+', '+a)}" target="_blank" rel="noopener">${esc(n)}</a><small>${a}</small></div>`).join('');
@@ -533,7 +530,7 @@ document.getElementById('registry-links').innerHTML = registry.length
 
 /* ============ LOCAL EATS ============ */
 (function(){
-  const picks=new Set(['Rowayton Seafood','Ten Twenty Post','Tavern at Graybarns','UCBC Bagels - Darien','Rosie']);
+  const picks=new Set(['Rowayton Seafood','Ten Twenty Post','Tavern at Graybarns','UCBC Bagels - Darien','Rosie','Bodega Taco Bar','Vavala’s Deli & Catering Darien']);
   const groups=[['dinner','Dinner & Drinks',dinner],['lunch','Breakfast & Lunch',lunch]];
   const meals=[['all','All'],['dinner','Dinner & Drinks'],['lunch','Breakfast & Lunch']];
   let cur='all';
@@ -570,7 +567,7 @@ document.getElementById('registry-links').innerHTML = registry.length
     {id:'golf',label:'Golf',icon:'golf',title:'Golf',
      blurb:'Want to squeeze in a round while you’re in Connecticut? Here are a few public courses to check out.',
      html:[['Sterling Farms Golf Course','Stamford, CT'],['Oak Hills Park Golf Course','Norwalk, CT'],['Longshore Golf Course','Westport, CT']].map(a=>place(...a)).join('')},
-    {id:'gameday',label:'Game Day',icon:'ball',title:'Game Day',kick:'College football viewing',
+    {id:'gameday',label:'Game Day',icon:'ball',title:'Game Day',kick:'College Football Viewing',kcase:1,
      html:[['The Goose American Bistro & Bar','Darien, CT'],['The White Buffalo','New Canaan, CT'],['Bobby V’s','Stamford, CT']].map(a=>place(...a)).join('')},
     {id:'breweries',label:'Breweries',icon:'beer',title:'Breweries / Beer Gardens',
      html:[['314 Brewery','Norwalk, CT'],['Third Place by Half Full Brewery','Stamford, CT']].map(a=>place(...a)).join('')}
@@ -578,7 +575,7 @@ document.getElementById('registry-links').innerHTML = registry.length
   const grid=document.getElementById('exgrid'), jump=document.getElementById('jump');
   sections.forEach(x=>{
     const d=document.createElement('section'); d.className='exsec'; d.id='ex-'+x.id;
-    d.innerHTML=`${I[x.icon]}<h2>${x.title}</h2>${x.kick?`<div class="kick">${x.kick}</div>`:''}${x.blurb?`<p class="blurb">${x.blurb}</p>`:''}${x.html}`;
+    d.innerHTML=`${I[x.icon]}<h2>${x.title}</h2>${x.kick?`<div class="kick${x.kcase?' nocaps':''}">${x.kick}</div>`:''}${x.blurb?`<p class="blurb">${x.blurb}</p>`:''}${x.html}`;
     grid.appendChild(d);
     const b=document.createElement('button'); b.type='button'; b.textContent=x.label;
     b.addEventListener('click',()=>d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'}));
