@@ -160,7 +160,8 @@
   .exsec .blurb{font-size:17.5px;color:#7d6e6a;margin:6px 0 20px}
   .exsec .it{margin:0 0 14px;font-size:17px}
   .exsec .it a{color:#6a5b57;font-weight:700;font-size:clamp(19px,4.6vw,23px);letter-spacing:.02em;text-decoration:none;border-bottom:1px solid rgba(106,91,87,.45)}
-  .exsec .it a:hover{border-bottom-color:var(--ink)}
+  .exsec .it small a{white-space:nowrap}
+.exsec .it a:hover{border-bottom-color:var(--ink)}
   .exsec .it b{font-weight:700;font-size:clamp(19px,4.6vw,23px);letter-spacing:.02em;color:#6a5b57;display:block}
   .exsec .it small{display:block;font-size:17px;color:#7d6e6a;margin-top:2px}
   @media (max-width:820px){
@@ -277,6 +278,7 @@
   @media (prefers-reduced-motion:reduce){#totop{transition:none}}
   /* ---- balanced line breaks: no single word alone on a line ---- */
   h1,h2,h3,.page p,.page small,.page b,.lead,.blurb,.event .l .t,.event .r .venue,.event .r a.addr,.faq p,.item p,.place small,.exsec .it small{text-wrap:balance}
+.exsec .it small.tag{font-style:italic;margin-top:0}
   footer{text-align:center;font-size:13px;letter-spacing:.06em;padding:0 16px 88px;color:var(--ink-soft);text-transform:uppercase}
 
   /* ===== Burgee intro ===== */
@@ -648,8 +650,8 @@ document.getElementById('registry-links').innerHTML = registry.length
   const sections=[
     {id:'shopping',label:'Shopping',icon:'bag',title:'Shopping',
      blurb:'Looking for some New England charm? These towns are perfect for browsing local shops, grabbing a bite, and refueling at a cozy cafe.',
-     html:[['New Canaan, CT','head to '+L('She La La','She La La, New Canaan, CT')+' and explore Elm Street'],['Rowayton, CT','head to '+L('Penny Linn','Penny Linn, Rowayton, CT')+' and explore Rowayton Avenue'],['Darien, CT','head to '+L('Darien Sport Shop','Darien Sport Shop, Darien, CT')+' and Everything is Rosey'],['Greenwich, CT','head to '+L('Greenwich Avenue','Greenwich Avenue, Greenwich, CT')]]
-       .map(([t,a])=>`<p class="it"><b>${t}</b><small>${a}</small></p>`).join('')},
+     html:[['New Canaan, CT','For a quintessential New England town, head to '+L('She La La','She La La, New Canaan, CT')+' and explore Elm Street'],['Rowayton, CT','To see a quaint seaside village, head to '+L('Penny Linn','Penny Linn, Rowayton, CT')+' and explore Rowayton Avenue'],['Darien, CT','To explore Haley’s hometown, head to '+L('Darien Sport Shop','Darien Sport Shop, Darien, CT')+' or Everything is Rosey'],['Greenwich, CT','For a high-end shopping experience, head to '+L('Greenwich Avenue','Greenwich Avenue, Greenwich, CT')]]
+       .map(([t,a,d])=>`<p class="it"><b>${t}</b>${d?`<small class="tag">${d}</small>`:''}<small>${a}</small></p>`).join('')},
     {id:'outdoor',label:'Outdoor Fun',icon:'boat',title:'Outdoor Fun',
      blurb:'Looking to get outside? These parks, walking paths, and local outfitters are perfect for a little adventure.',
      html:[['The Great Island','Darien, CT'],['Waveny House & Park','New Canaan, CT'],['Grace Farms','New Canaan, CT'],['Kosciuszko Park','Stamford, CT'],['Fairfield County Boat Charter','Stamford, CT'],['Tambass Charters - Fishing','Stamford, CT']].map(a=>place(...a)).join('')},
@@ -745,7 +747,7 @@ function route(){
   window.scrollTo(0,0);
 }
 // Opening the site (or reloading) always starts on Home, even if the link carried a #page
-if(location.hash && location.hash!=='#home'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
+if(location.hash && location.hash!=='#home' && location.hash!=='#skip'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
 addEventListener('hashchange',route); route();
 
 /* ============ BURGEE INTRO ============ */
