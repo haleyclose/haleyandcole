@@ -448,7 +448,7 @@
   <!-- FAQS -->
   <section class="page" id="faqs">
     <div class="faq"><h3>What is the dress code?</h3><p>We’d love for guests to wear black tie, but totally understand if that doesn’t work for you. A dark suit or similarly formal attire is also appropriate. Docktails will be outdoors and the reception will be tented, so please dress for the weather. Late October in Connecticut can be chilly. Fall colors and festive touches are welcome!</p></div>
-    <div class="faq"><h3>What time should I arrive?</h3><p>Please arrive at Noroton Presbyterian Church at 2:45pm. Our ceremony will begin promptly at 3pm.</p></div>
+    <div class="faq"><h3>What time should I arrive?</h3><p>Please arrive at Noroton Presbyterian Church by 2:45pm. Our ceremony will begin promptly at 3pm.</p></div>
     <div class="faq"><h3>Are kids welcome?</h3><p>While we love your little ones, our wedding will be an adults-only reception. We can’t wait to party with you on your night off!</p></div>
     <div class="faq"><h3>Can I bring a date?</h3><p>We will only be able to accommodate those listed on your invitation.</p></div>
     <div class="faq"><h3>Is there parking at the wedding venue?</h3><p>Limited parking is available at the Church and the Stamford Yacht Club.</p></div>
@@ -502,8 +502,8 @@ const events = [
   { day:'Friday, October 22, 2027', items:[
     { icon:'toast', name:'Welcome Party', time:'7:30 pm', start:[2027,10,22,19,30], hrs:2.5,
       venue:'Wee Burn Beach Club', addr:'110 Roton Avenue, Rowayton, CT',
-      notes:['Please join us for a toast to kick off the weekend!<br>Graciously hosted by Shannon and Jim Graham.',
-             '<b>Important:</b> The event is at Wee Burn <b><i>Beach</i></b> Club in Rowayton, not Wee Burn Country Club in Darien.'] }
+      notes:['Please join us for cocktails and light bites to kick off the weekend!<br>Graciously hosted by Shannon and Jim Graham.',
+             '<b>Important:</b> The event is at Wee Burn Beach Club in Rowayton, <b>not</b> Wee Burn Country Club in Darien.'] }
   ]},
   { day:'Saturday, October 23, 2027', items:[
     { icon:'church', name:'Ceremony', time:'3:00 pm', start:[2027,10,23,15,0], hrs:1,
@@ -539,7 +539,7 @@ const hotels = [
   { icon:'harbor', name:'Delamar Greenwich Harbor', addr:'500 Steamboat Road, Greenwich, CT',
     note:'Transportation will not be provided from this hotel.', link:'' },
   { icon:'home', kind:'Rental', name:'Airbnb', addr:'',
-    note:'If you are considering an Airbnb in the area, please look at Shippan Point, Darien, or Rowayton. If you have any questions on location, please feel free to send them to Haley or Cole.',
+    note:'If you are considering an Airbnb, please reach out to Haley or Cole regarding location.',
     link:'https://www.airbnb.com/s/Darien--CT/homes' }
 ];
 /* Paste each hotel's booking URL into "link" above; the View button then points there.
@@ -654,7 +654,7 @@ document.getElementById('registry-links').innerHTML = registry.length
   const sections=[
     {id:'shopping',label:'Shopping',icon:'bag',title:'Shopping',
      blurb:'Looking for some New England charm? These towns are perfect for browsing local shops, grabbing a bite, and refueling at a cozy cafe.',
-     html:[['New Canaan, CT','For a quintessential New England town, head to '+L('She La La','She La La, New Canaan, CT')+' and explore Elm Street.'],['Rowayton, CT','To see a quaint seaside village, head to '+L('Penny Linn','Penny Linn, Rowayton, CT')+' and explore Rowayton Avenue.'],['Darien, CT','To explore Haley’s hometown, head to '+L('Darien Sport Shop','Darien Sport Shop, Darien, CT')+' or Everything is Rosey.'],['Greenwich, CT','For a high-end shopping experience, head to '+L('Greenwich Avenue','Greenwich Avenue, Greenwich, CT')+'.']]
+     html:[['New Canaan, CT','For a quintessential New England town, head to '+L('She La La','She La La, New Canaan, CT')+' and explore Elm Street.'],['Rowayton, CT','To see a quaint seaside village, head to '+L('Penny Linn','Penny Linn, Rowayton, CT')+' and explore Rowayton Avenue.'],['Darien, CT','To explore Haley’s hometown, head to '+L('Darien Sport Shop','Darien Sport Shop, Darien, CT')+' or '+L('Everything is Rosey','Everything is Rosey, Darien, CT')+'.'],['Greenwich, CT','For a high-end shopping experience, head to '+L('Greenwich Avenue','Greenwich Avenue, Greenwich, CT')+'.']]
        .map(([t,a,d])=>`<p class="it"><b>${t}</b>${d?`<small class="tag">${d}</small>`:''}<small>${a}</small></p>`).join('')},
     {id:'outdoor',label:'Outdoor Fun',icon:'boat',title:'Outdoor Fun',
      blurb:'Looking to get outside? These parks, walking paths, and local outfitters are perfect for a little adventure.',
