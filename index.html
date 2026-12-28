@@ -92,14 +92,16 @@
   @media (prefers-reduced-motion:reduce){.pin::before{animation:none}}
 
   /* Menu overlay (phones) */
-  .menubtn{display:none;position:absolute;top:26px;right:22px;background:none;border:0;cursor:pointer;
-    font:italic 500 28px/1 'Cormorant Garamond',serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:6px 0}
+  .menubtn{display:none;background:none;border:0;cursor:pointer;
+    font:italic 500 28px/1 'Cormorant Garamond',serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:0}
   #menu{position:fixed;inset:0;z-index:90;background:var(--paper),var(--bg);display:none;overflow-x:hidden;overflow-y:auto}
   #menu.open{display:block;animation:fade .35s ease}
   #menu .menumap{position:absolute;inset:0;background:var(--ink);opacity:.26;pointer-events:none;
     -webkit-mask:var(--map) 38% 100%/auto 84% no-repeat;mask:var(--map) 38% 100%/auto 84% no-repeat}
-  #menu .close{position:absolute;top:26px;right:22px;background:none;border:0;cursor:pointer;
-    font:italic 500 28px/1 'Cormorant Garamond',serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:6px 0}
+  #menu .menutop{position:absolute;top:0;left:0;right:0;z-index:2;display:flex;justify-content:space-between;align-items:baseline;padding:30px 22px 6px}
+  #menu .ghost{visibility:hidden}
+  #menu .close{background:none;border:0;cursor:pointer;
+    font:italic 500 28px/1 'Cormorant Garamond',serif;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);padding:0}
   #menu .menulist{position:absolute;left:7vw;top:34vh;padding-bottom:40px;display:flex;flex-direction:column;gap:6px}
   #menu .menulist a{
     position:relative;display:inline-block;align-self:flex-start;
@@ -116,14 +118,15 @@
   #menu .menulist a.active::after{content:"";position:absolute;right:-6px;top:50%;width:34px;height:23px;margin-top:-14px;
     background:var(--burgee) center/contain no-repeat;animation:wave 3.6s ease-in-out infinite}
   body.menu-on{overflow:hidden}
-  header{text-align:left;padding:30px 22px 6px}
+  header{display:flex;justify-content:space-between;align-items:baseline;text-align:left;padding:30px 22px 6px}
   .brand{font-size:26px}
   nav{display:none}
   .menubtn{display:block}
   @media (min-width:761px){
     header{padding:38px 56px 6px}
+    #menu .menutop{padding:38px 56px 6px}
     .brand{font-size:34px}
-    .menubtn,#menu .close{right:56px;top:36px;font-size:32px}
+    .menubtn,#menu .close{font-size:32px}
     #menu .menulist{left:9vw;top:max(120px,19vh);gap:4px}
     #menu .menulist a{font-size:clamp(22px,2.4vw,32px);padding:9px 54px 9px 0}
     #menu .menulist a.active::after{width:44px;height:30px;margin-top:-18px;right:0}
@@ -210,7 +213,9 @@
 
   /* Travel */
   .item{text-align:center;max-width:720px;margin:0 auto 54px}
-  .item svg{width:44px;height:44px;stroke:var(--ink);fill:none;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
+  .item svg{width:clamp(100px,30vw,124px);height:auto;stroke:var(--ink);fill:none;stroke-width:1.15;stroke-linecap:round;stroke-linejoin:round;margin-bottom:6px}
+  .item svg .a{fill:var(--ink);fill-opacity:.13}
+  .item svg .f{fill:var(--ink);stroke:none}
   .item .kind{font-size:14px;margin-bottom:2px}
   .item h3 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
   .item h3 a:hover{border-bottom-color:var(--ink)}
@@ -339,13 +344,13 @@
 
 <div id="menu" aria-hidden="true">
   <div class="menumap"></div>
-  <button class="close" id="menuclose" type="button">Close</button>
+  <div class="menutop"><span class="brand ghost" aria-hidden="true">Haley &amp; Cole</span><button class="close" id="menuclose" type="button">Close</button></div>
   <div class="menulist" id="menulist"></div>
 </div>
 
 <header>
-  <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <a class="brand" href="#home">Haley &amp; Cole</a>
+  <button class="menubtn" id="menubtn" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
   <nav id="nav" aria-label="Main">
     <a href="#home" data-p="home">Home</a>
     <a href="#festivities" data-p="festivities">Festivities</a>
@@ -403,12 +408,12 @@
     <div id="hotels"></div>
     <div class="divider" id="travel-div" style="margin:0 auto 54px"></div>
     <div class="item">
-      <svg viewBox="0 0 48 48"><path d="M24 5c1.700 0 2.700 1.500 2.700 3.500V18l15 9v3.500l-15-4.500v8l4 3v3l-6.700-2-6.700 2v-3l4-3v-8l-15 4.500V27l15-9V8.500C21.300 6.500 22.300 5 24 5z"/></svg>
+      <svg viewBox="0 0 64 64"><g transform="translate(38 25) rotate(45) scale(.78) translate(-24 -25)"><path class="a" d="M24 5c1.700 0 2.700 1.500 2.700 3.500V18l15 9v3.500l-15-4.500v8l4 3v3l-6.700-2-6.700 2v-3l4-3v-8l-15 4.500V27l15-9V8.500C21.300 6.500 22.300 5 24 5z"/></g><path d="M6 50C16 50 24 44 27 38" stroke-dasharray="2 3.500"/><path class="a" d="M38 56h16a4.500 4.500 0 0 0 0-9h-1a6.500 6.500 0 0 0-12-2A5 5 0 0 0 38 56z"/><path d="M8 20h10a3.500 3.500 0 0 0 0-7h-1a5 5 0 0 0-9-1.500A3.700 3.700 0 0 0 8 20z"/></svg>
       <h3>HPN, LGA, JFK, or HVN</h3>
       <p>Flying in? You’ve got a handful of airports to choose from: Westchester, LaGuardia, JFK, or New Haven.</p>
       <p>Drive times to Stamford (traffic dependent):<br>Westchester: ~30 minutes<br>LaGuardia &amp; JFK: ~1 hour<br>New Haven: ~1 hour</p>
-      <p>Our tip: Grab an Uber/Lyft from the airport or rent a car, whichever suits your travel style.</p>
-      <p>Good news: You won’t need a car on the wedding day! We’ve got transportation covered from the Stamford hotels. Uber/Lyfts are easily accessible in Connecticut at all times of the day.</p>
+      <p>Grab an Uber/Lyft from the airport or rent a car, whichever suits your travel style.</p>
+      <p>You won’t need a car on the wedding day. We’ve got transportation covered from the Stamford hotels! Uber/Lyfts are easily accessible in Connecticut at all times of the day.</p>
     </div>
   </section>
 
@@ -486,7 +491,7 @@ const events = [
     { icon:'toast', name:'Welcome Party', time:'7:30 pm', start:[2027,10,22,19,30], hrs:2.5,
       venue:'Wee Burn Beach Club', addr:'110 Roton Avenue, Rowayton, CT',
       notes:['Please join us for a toast to kick off the weekend!<br>Graciously hosted by Shannon and Jim Graham.',
-             'Please be sure your GPS is directed to the Wee Burn Beach Club in Rowayton, CT. There is a separate Wee Burn Country Club in Darien, CT.'] }
+             '<b>Important:</b> The event is at Wee Burn <b><i>Beach</i></b> Club in Rowayton, not Wee Burn Country Club in Darien.'] }
   ]},
   { day:'Saturday, October 23, 2027', items:[
     { icon:'church', name:'Ceremony', time:'3:00 pm', start:[2027,10,23,15,0], hrs:1,
@@ -505,14 +510,20 @@ const events = [
   ]}
 ];
 
+const HI = {
+  courtyard:'<svg viewBox="0 0 64 64"><path class="a" d="M14 56V14h36v42z"/><path d="M19 20h6v4h-6zM29 20h6v4h-6zM39 20h6v4h-6zM19 29h6v4h-6zM29 29h6v4h-6zM39 29h6v4h-6zM19 38h6v4h-6zM29 38h6v4h-6zM39 38h6v4h-6z"/><path d="M32 14V5M32 5l9 2.500-9 2.500"/><path d="M22 56V47h20v9M19 47h26M32 47v9"/><path d="M5 56h54"/></svg>',
+  lloyd:'<svg viewBox="0 0 64 64"><path class="a" d="M22 56V26h20v30zM9 56V38h13v18zM42 38h13v18H42z"/><path class="a" d="M25 26V15h14v11z"/><path d="M32 15V3"/><circle class="f" cx="32" cy="3.500" r="1.500"/><path d="M26 40v-3a2 2 0 0 1 4 0v3M34 40v-3a2 2 0 0 1 4 0v3M26 32v-3a2 2 0 0 1 4 0v3M34 32v-3a2 2 0 0 1 4 0v3M29 23v-2a3 3 0 0 1 6 0v2"/><path d="M28 56v-8a4 4 0 0 1 8 0v8"/><path d="M13 46h5v-3h-5zM46 46h5v-3h-5z"/><path d="M5 56h54"/></svg>',
+  barn:'<svg viewBox="0 0 64 64"><path class="a" d="M10 56V32l8-12 14-8 14 8 8 12v24z"/><path d="M32 12V4M25 7h14M39 7l-3-2.500M39 7l-3 2.500"/><path d="M23 56V38h18v18z"/><path d="M23 38l18 18M41 38L23 56M32 38v18"/><path d="M28 26h8v6h-8zM32 26v6M28 29h8"/><path d="M10 32h44"/><path d="M4 56h56M7 56l1-4 1 4M55 56l1-5 1 5"/></svg>',
+  harbor:'<svg viewBox="0 0 64 64"><path class="a" d="M5 52V30l4-8h18l4 8v22z"/><path d="M9 22l9-11 9 11"/><path d="M18 11V5M18 5l6 2-6 2"/><path d="M9 32h4v4h-4zM16 32h4v4h-4zM23 32h4v4h-4zM9 40h4v4h-4zM16 40h4v4h-4zM23 40h4v4h-4z"/><path d="M15 52v-6a3 3 0 0 1 6 0v6"/><path d="M47 8v34"/><path class="a" d="M47 11l11 27H47z"/><path d="M45 17l-9 21h9"/><path d="M34 41h26l-4 6H38z"/><path d="M2 54q6-4 12 0t12 0t12 0t12 0t12 0"/><path d="M2 60q6-4 12 0t12 0t12 0t12 0t12 0"/></svg>'
+};
 const hotels = [
-  { name:'Courtyard by Marriott, Stamford Downtown', addr:'275 Summer Street, Stamford, CT',
+  { icon:'courtyard', name:'Courtyard by Marriott, Stamford Downtown', addr:'275 Summer Street, Stamford, CT',
     note:'Please book your rooms early. Shuttles will be provided from this hotel.', link:'' },
-  { name:'The Lloyd Stamford, Tapestry Collection by Hilton', addr:'909 Washington Boulevard, Stamford, CT',
+  { icon:'lloyd', name:'The Lloyd Stamford, Tapestry Collection by Hilton', addr:'909 Washington Boulevard, Stamford, CT',
     note:'Shuttles will be provided from the Marriott Stamford, which is a five minute walk.', link:'' },
-  { name:'Inn at Graybarns', addr:'194 Perry Avenue, Norwalk, CT',
+  { icon:'barn', name:'Inn at Graybarns', addr:'194 Perry Avenue, Norwalk, CT',
     note:'Transportation will not be provided from this hotel.', link:'' },
-  { name:'Delamar Greenwich Harbor', addr:'500 Steamboat Road, Greenwich, CT',
+  { icon:'harbor', name:'Delamar Greenwich Harbor', addr:'500 Steamboat Road, Greenwich, CT',
     note:'Transportation will not be provided from this hotel.', link:'' }
 ];
 /* Paste each hotel's booking URL into "link" above; the View button then points there.
@@ -585,7 +596,7 @@ events.forEach((d,di)=>{
 });
 
 document.getElementById('hotels').innerHTML = hotels.map(h=>`
-  <div class="item">${ICON.hotel}<div class="kind">Hotel</div>
+  <div class="item">${HI[h.icon]||ICON.hotel}<div class="kind">Hotel</div>
   <h3><a href="${h.link||maps(h.name+', '+h.addr)}" target="_blank" rel="noopener">${esc(h.name)}</a></h3><p>${h.addr}</p><p>${h.note}</p></div>`).join('');
 
 const spots = list => list.map(([n,a])=>
