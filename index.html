@@ -526,6 +526,7 @@ const dinner = [
   ['Riko’s Pizza','934 Boston Post Road, Darien, CT'],
   ['Prime Steakhouse','78 Southfield Avenue, Stamford, CT'],
   ['Barcelona Wine Bar','222 Summer Street, Stamford, CT'],
+  ['Colony Grill','172 Myrtle Avenue, Stamford, CT'],
   ['Elm','73 Elm Street, New Canaan, CT']
 ];
 const lunch = [
@@ -630,14 +631,14 @@ document.getElementById('registry-links').innerHTML = registry.length
        .map(([t,a])=>`<p class="it"><b>${t}</b><small>${a}</small></p>`).join('')},
     {id:'outdoor',label:'Outdoor Fun',icon:'boat',title:'Outdoor Fun',
      blurb:'Looking to get outside? These parks, walking paths, and local outfitters are perfect for a little adventure.',
-     html:[['The Great Island','Darien, CT'],['Waveny House & Park','New Canaan, CT'],['Grace Farms','New Canaan, CT'],['Fairfield County Boat Charter','Stamford, CT'],['Tambass Charters - Fishing','Stamford, CT']].map(a=>place(...a)).join('')},
+     html:[['The Great Island','Darien, CT'],['Waveny House & Park','New Canaan, CT'],['Grace Farms','New Canaan, CT'],['Kosciuszko Park','Stamford, CT'],['Fairfield County Boat Charter','Stamford, CT'],['Tambass Charters - Fishing','Stamford, CT']].map(a=>place(...a)).join('')},
     {id:'golf',label:'Golf',icon:'golf',title:'Golf',
      blurb:'Want to squeeze in a round while you’re in Connecticut? Here are a few public courses to check out.',
      html:[['Sterling Farms Golf Course','Stamford, CT'],['Oak Hills Park Golf Course','Norwalk, CT'],['Longshore Golf Course','Westport, CT']].map(a=>place(...a)).join('')},
     {id:'gameday',label:'Game Day',icon:'ball',title:'Game Day',kick:'College Football Viewing',kcase:1,
-     html:[['Riko’s Pizza','Darien, CT'],['The White Buffalo','New Canaan, CT'],['Bobby V’s','Stamford, CT']].map(a=>place(...a)).join('')},
+     html:[['Riko’s Pizza','Darien, CT'],['The White Buffalo','New Canaan, CT'],['Bradford’s Grill & Tavern','Stamford, CT'],['Towne Parlor Pizza & Pints','Stamford, CT'],['Hop & Vine Taproom','Stamford, CT']].map(a=>place(...a)).join('')},
     {id:'breweries',label:'Breweries',icon:'beer',title:'Breweries',
-     html:[['314 Brewery','Norwalk, CT'],['Third Place by Half Full Brewery','Stamford, CT']].map(a=>place(...a)).join('')}
+     html:[['314 Brewery','Norwalk, CT'],['Third Place by Half Full Brewery','Stamford, CT'],['The Beer Garden at Shippan Landing','Stamford, CT']].map(a=>place(...a)).join('')}
   ];
   const grid=document.getElementById('exgrid'), jump=document.getElementById('jump');
   sections.forEach(x=>{
