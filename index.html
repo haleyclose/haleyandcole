@@ -744,6 +744,8 @@ function route(){
   document.title = page==='home' ? 'Haley & Cole · October 23, 2027' : t+' · Haley & Cole';
   window.scrollTo(0,0);
 }
+// Opening the site (or reloading) always starts on Home, even if the link carried a #page
+if(location.hash && location.hash!=='#home'){ try{ history.replaceState(null,'',location.pathname+location.search); }catch(e){} }
 addEventListener('hashchange',route); route();
 
 /* ============ BURGEE INTRO ============ */
