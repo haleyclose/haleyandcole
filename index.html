@@ -145,12 +145,12 @@
   .exsec .it small a{color:#6a5b57;font-size:inherit;font-weight:700;letter-spacing:inherit;text-decoration:none;border-bottom:1px solid rgba(106,91,87,.45)}
   .exsec .kick.nocaps{text-transform:none;letter-spacing:.06em;font-size:16px}
   .exsec .kick{font-size:13.5px;color:#7d6e6a;margin-top:-10px;letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
-  .exsec .blurb{font-size:16px;color:#7d6e6a;margin:6px 0 20px}
-  .exsec .it{margin:0 0 14px;font-size:15.5px}
+  .exsec .blurb{font-size:17.5px;color:#7d6e6a;margin:6px 0 20px}
+  .exsec .it{margin:0 0 14px;font-size:17px}
   .exsec .it a{color:#6a5b57;font-weight:700;font-size:clamp(19px,4.6vw,23px);letter-spacing:.02em;text-decoration:none;border-bottom:1px solid rgba(106,91,87,.45)}
   .exsec .it a:hover{border-bottom-color:var(--ink)}
   .exsec .it b{font-weight:700;font-size:clamp(19px,4.6vw,23px);letter-spacing:.02em;color:#6a5b57;display:block}
-  .exsec .it small{display:block;font-size:15.5px;color:#7d6e6a;margin-top:2px}
+  .exsec .it small{display:block;font-size:17px;color:#7d6e6a;margin-top:2px}
   @media (max-width:820px){
     .exgrid{grid-template-columns:1fr}
     .exsec:last-child:nth-child(odd){max-width:none}
@@ -173,7 +173,7 @@
   .place .nm{display:inline-flex;align-items:center;gap:8px;justify-content:center}
   .place .nm a{color:#6a5b57;text-decoration:none;font-weight:700;font-size:clamp(16px,4.4vw,21px);text-transform:uppercase;letter-spacing:.05em;line-height:1.25}
   .place .nm a:hover{text-decoration:underline}
-  .place small{display:block;font-size:14.5px;color:#7d6e6a;margin-top:2px}
+  .place small{display:block;font-size:16px;color:#7d6e6a;margin-top:2px}
   .place .tag{font-size:12px;letter-spacing:.16em;text-transform:uppercase;opacity:.85;margin-top:2px}
   .noeats{text-align:center;font-size:16px;margin:30px 0}
 
@@ -195,10 +195,10 @@
   .event .l svg .f{fill:var(--ink);stroke:none}
   .event .l h3{font-size:clamp(22px,3vw,26px);margin-bottom:6px}
   .event .l .t{font-size:clamp(19px,5vw,22px);font-weight:600;letter-spacing:.04em}
-  .event .r{padding:26px 22px;text-align:center;font-size:15.5px}
+  .event .r{padding:26px 22px;text-align:center;font-size:17px}
   .event .r p{margin:0 0 12px}
   .event .r .venue{font-weight:700;font-size:clamp(19px,4.8vw,22px);letter-spacing:.02em;line-height:1.3;display:inline-block;margin-bottom:2px}
-  .event .r a.addr{color:var(--ink)}
+  .event .r a.addr{display:inline-block;max-width:100%;color:var(--ink)}
   .btn{
     display:block;width:220px;max-width:100%;margin:8px auto 0;padding:9px 10px;
     background:var(--btn);color:var(--btn-ink);border:0;text-decoration:none;
@@ -215,17 +215,17 @@
   .item h3 a{color:inherit;text-decoration:none;border-bottom:1px solid transparent}
   .item h3 a:hover{border-bottom-color:var(--ink)}
   .item h3{font-size:clamp(23px,3.6vw,32px);margin-bottom:12px}
-  .item p{font-size:15.5px;margin-bottom:12px}
+  .item p{font-size:17px;margin-bottom:12px}
 
   /* Lists */
-  .lead{max-width:640px;margin:0 auto 44px;text-align:center;font-size:16px}
+  .lead{max-width:640px;margin:0 auto 44px;text-align:center;font-size:17.5px}
   .lead p{margin-bottom:14px}
   .section{text-align:center;margin:0 auto 52px;max-width:700px}
   .section h2{font-size:clamp(25px,4vw,34px);margin-bottom:16px}
   .section h2::before{content:"--- "}
   .section h2::after{content:" ---"}
-  .section .blurb{font-size:15.5px;margin-bottom:16px}
-  .section .row{font-size:15.5px;margin:0 0 10px}
+  .section .blurb{font-size:17px;margin-bottom:16px}
+  .section .row{font-size:17px;margin:0 0 10px}
   .spot{margin-bottom:26px}
   .spot a{color:var(--ink);text-decoration:none;font-weight:700;font-size:clamp(20px,3vw,26px);text-transform:uppercase;letter-spacing:.04em}
   .spot a:hover{text-decoration:underline}
@@ -235,7 +235,7 @@
   /* FAQ */
   .faq{max-width:700px;margin:0 auto 44px;text-align:center}
   .faq h3{font-size:clamp(22px,3.4vw,30px);margin-bottom:8px}
-  .faq p{font-size:15.5px}
+  .faq p{font-size:17px}
 
   /* ---- postmark, flags, seal, reveal ---- */
   .stamp{width:min(300px,78vw);margin:44px auto 0;color:var(--ink);opacity:.5;transform:rotate(-6deg)}
@@ -251,7 +251,19 @@
   .js .seal.reveal{transform:translateY(20px) rotate(-8deg) scale(.7)}
   .js .seal.reveal.in{transform:rotate(-8deg) scale(1);transition-timing-function:cubic-bezier(.2,1.4,.4,1)}
   @media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.js .seal.reveal{transform:rotate(-8deg)}}
-  footer{text-align:center;font-size:13px;letter-spacing:.06em;padding:0 16px 36px;color:var(--ink-soft);text-transform:uppercase}
+  /* ---- back to top ---- */
+  #totop{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(18px,env(safe-area-inset-bottom));z-index:40;
+    font:inherit;font-style:italic;font-size:17px;letter-spacing:.06em;cursor:pointer;
+    background:var(--btn);color:var(--btn-ink);border:0;padding:11px 18px 11px 16px;border-radius:2px;
+    box-shadow:0 4px 14px rgba(60,45,42,.22);display:flex;align-items:center;gap:8px;
+    opacity:0;transform:translateY(14px);pointer-events:none;transition:opacity .35s ease,transform .35s ease}
+  #totop.show{opacity:1;transform:none;pointer-events:auto}
+  #totop svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  body.menu-on #totop{opacity:0;pointer-events:none}
+  @media (prefers-reduced-motion:reduce){#totop{transition:none}}
+  /* ---- balanced line breaks: no single word alone on a line ---- */
+  h1,h2,h3,.page p,.page small,.page b,.lead,.blurb,.event .l .t,.event .r .venue,.event .r a.addr,.faq p,.item p,.place small,.exsec .it small{text-wrap:balance}
+  footer{text-align:center;font-size:13px;letter-spacing:.06em;padding:0 16px 88px;color:var(--ink-soft);text-transform:uppercase}
 
   /* ===== Burgee intro ===== */
   body.intro-on{overflow:hidden}
@@ -392,10 +404,9 @@
     <div class="divider" id="travel-div" style="margin:0 auto 54px"></div>
     <div class="item">
       <svg viewBox="0 0 48 48"><path d="M24 5c1.700 0 2.700 1.500 2.700 3.500V18l15 9v3.500l-15-4.500v8l4 3v3l-6.700-2-6.700 2v-3l4-3v-8l-15 4.500V27l15-9V8.500C21.300 6.500 22.300 5 24 5z"/></svg>
-      <div class="kind">Flight</div>
-      <h3>HPN, LGA, JFK, HVN, or EWR</h3>
-      <p>Flying in? You’ve got a handful of airports to choose from: Westchester, LaGuardia, JFK, New Haven, or Newark.</p>
-      <p>Drive times to Stamford (traffic dependent):<br>Westchester: ~30 minutes<br>LaGuardia &amp; JFK: ~1 hour<br>New Haven: ~1 hour<br>Newark: ~1.5 hours</p>
+      <h3>HPN, LGA, JFK, or HVN</h3>
+      <p>Flying in? You’ve got a handful of airports to choose from: Westchester, LaGuardia, JFK, or New Haven.</p>
+      <p>Drive times to Stamford (traffic dependent):<br>Westchester: ~30 minutes<br>LaGuardia &amp; JFK: ~1 hour<br>New Haven: ~1 hour</p>
       <p>Our tip: Grab an Uber/Lyft from the airport or rent a car, whichever suits your travel style.</p>
       <p>Good news: You won’t need a car on the wedding day! We’ve got transportation covered from the Stamford hotels. Uber/Lyfts are easily accessible in Connecticut at all times of the day.</p>
     </div>
@@ -422,7 +433,7 @@
   <section class="page" id="faqs">
     <div class="faq"><h3>What is the dress code?</h3><p>We’d love for guests to wear black tie, but understand that may not work for everyone. A dark suit or similarly formal attire is also appropriate. Docktails will be outdoors and the reception will be tented, so please dress for the weather. Late October in Connecticut can be chilly. Fall colors and festive touches are welcome!</p></div>
     <div class="faq"><h3>What time should I arrive?</h3><p>Please arrive at Noroton Presbyterian Church at 2:45pm. Our ceremony will begin promptly at 3pm.</p></div>
-    <div class="faq"><h3>Are kids welcome?</h3><p>While we love your little ones, our wedding will be an adults-only reception. We can’t wait to celebrate, dance, and party with you on your night off!</p></div>
+    <div class="faq"><h3>Are kids welcome?</h3><p>While we love your little ones, our wedding will be an adults-only reception. We can’t wait to party with you on your night off!</p></div>
     <div class="faq"><h3>Can I bring a date?</h3><p>We will only be able to accommodate those listed on your invitation.</p></div>
     <div class="faq"><h3>Is there parking at the wedding venue?</h3><p>Limited parking is available at the Church and the Stamford Yacht Club.</p></div>
   </section>
@@ -443,6 +454,7 @@
     <svg viewBox="0 0 66 44" class="flag"><rect x="1" y="1" width="64" height="42" fill="#f7f3ef"/><rect x="1" y="1" width="64" height="8.4" fill="#7d8ea3"/><rect x="1" y="34.6" width="64" height="8.4" fill="#7d8ea3"/><rect x="1" y="17.4" width="64" height="9.2" fill="#a98a85"/><rect x="1" y="1" width="64" height="42" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
   </a>
   Haley &amp; Cole · October 23, 2027</footer>
+<button id="totop" type="button" aria-label="Back to top"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M7 12V2M2.500 6.500L7 2l4.500 4.500"/></svg>Back to top</button>
 
 <script>
 /* ============ CONTENT (edit here) ============ */
@@ -512,14 +524,14 @@ const dinner = [
   ['Bodega Taco Bar','980 Post Road, Darien, CT'],
   ['Restaurant L’Ostal','22 Center Street, Darien, CT'],
   ['Riko’s Pizza','934 Boston Post Road, Darien, CT'],
-  ['Prime: An American Kitchen & Bar','78 Southfield Avenue, Stamford, CT'],
+  ['Prime Steakhouse','78 Southfield Avenue, Stamford, CT'],
   ['Barcelona Wine Bar','222 Summer Street, Stamford, CT'],
   ['Elm','73 Elm Street, New Canaan, CT']
 ];
 const lunch = [
   ['Tavern at Graybarns','194 Perry Avenue, Norwalk, CT'],
   ['UCBC Bagels - Darien','980 Post Road, Darien, CT'],
-  ['Vavala’s Deli & Catering Darien','4119 156 Heights Road, Darien, CT'],
+  ['Vavala’s','4119 156 Heights Road, Darien, CT'],
   ['Arden’s Rowayton','158 Rowayton Avenue, Norwalk, CT'],
   ['Rowayton Market','157 Rowayton Avenue, Norwalk, CT'],
   ['Rosie','27 Elm Street, New Canaan, CT']
@@ -584,7 +596,7 @@ document.getElementById('registry-links').innerHTML = registry.length
 
 /* ============ LOCAL EATS ============ */
 (function(){
-  const picks=new Set(['Rowayton Seafood','Ten Twenty Post','Tavern at Graybarns','UCBC Bagels - Darien','Rosie','Bodega Taco Bar','Vavala’s Deli & Catering Darien']);
+  const picks=new Set(['Rowayton Seafood','Ten Twenty Post','Tavern at Graybarns','UCBC Bagels - Darien','Rosie','Bodega Taco Bar','Vavala’s']);
   const groups=[['dinner','Dinner & Drinks',dinner],['lunch','Breakfast & Lunch',lunch]];
   const meals=[['all','All'],['dinner','Dinner & Drinks'],['lunch','Breakfast & Lunch']];
   let cur='all';
@@ -788,6 +800,45 @@ tick(); setInterval(tick,1000);
   const scan=()=>document.querySelectorAll(SEL+':not(.reveal)').forEach(el=>{el.classList.add('reveal');io.observe(el);});
   scan();
   new MutationObserver(scan).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
+})();
+
+/* ============ BACK TO TOP ============ */
+(function(){
+  const b=document.getElementById('totop'); if(!b) return;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const check=()=>{
+    const de=document.documentElement, h=de.scrollHeight, y=window.scrollY||de.scrollTop, vh=window.innerHeight;
+    const scrollable=h>vh+160;
+    b.classList.toggle('show', scrollable && y>200 && y+vh>=h-240);
+  };
+  addEventListener('scroll',check,{passive:true});
+  addEventListener('resize',check);
+  addEventListener('hashchange',()=>setTimeout(check,120));
+  new MutationObserver(()=>setTimeout(check,60)).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
+  b.addEventListener('click',()=>window.scrollTo({top:0,behavior:reduce?'auto':'smooth'}));
+  check();
+})();
+
+/* ============ NO LONELY LAST WORDS ============ */
+(function(){
+  const SEL='.page p, .page h2, .page h3, .page small, .page b, .lead, .blurb, .faq p, .item p, .place small, .event .l .t, .event .r a.addr';
+  const lastText=el=>{
+    const w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT); let n,last=null;
+    while(n=w.nextNode()) if(n.nodeValue.trim()) last=n;
+    return last;
+  };
+  const done=new WeakSet();
+  const fix=root=>{
+    root.querySelectorAll(SEL).forEach(el=>{
+      if(done.has(el)) return; done.add(el);
+      const t=lastText(el); if(!t) return;
+      const v=t.nodeValue.replace(/\s+$/,'');
+      const i=v.lastIndexOf(' ');
+      if(i>0 && v.slice(0,i).trim().length) t.nodeValue=v.slice(0,i)+'\u00a0'+v.slice(i+1);
+    });
+  };
+  fix(document);
+  new MutationObserver(()=>fix(document)).observe(document.querySelector('main')||document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
